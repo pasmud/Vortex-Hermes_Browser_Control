@@ -1,0 +1,11 @@
+{
+    "extName": {
+        "message": "Vortex Browser Control"
+    },
+    "extDescription": {
+        "message": "Remote browser control for AI agents. Connect Hermes to Chrome via WebSocket bridge."
+    },
+    "extActionTitle": {
+        "message": "Vortex Browser Control"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "extName": {
+        "message": "Vortex Browser Control"
+    },
+    "extDescription": {
+        "message": "AI 代理远程浏览器控制。通过 WebSocket 桥接连接 Hermes 与 Chrome。"
+    },
+    "extActionTitle": {
+        "message": "Vortex Browser Control"
+    }
+}

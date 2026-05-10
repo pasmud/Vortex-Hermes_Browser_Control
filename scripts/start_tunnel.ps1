@@ -2,7 +2,7 @@
 # Usage: powershell -File scripts/start_tunnel.ps1
 
 $SSH_HOST = if ($env:SSH_HOST) { $env:SSH_HOST } else { "localhost" }
-$SSH_PORT = if ($env:SSH_PORT) { $env:SSH_PORT } else { "6262" }
+$SSH_PORT = if ($env:SSH_PORT) { $env:SSH_PORT } else { "22" }
 $SSH_USER = if ($env:SSH_USER) { $env:SSH_USER } else { "root" }
 $BRIDGE_PORT = if ($env:BRIDGE_PORT) { $env:BRIDGE_PORT } else { "38401" }
 

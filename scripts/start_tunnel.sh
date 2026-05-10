@@ -10,10 +10,10 @@
 # The extension connects to ws://localhost:38401, which is forwarded
 # through the tunnel to the bridge server inside the container.
 #
-# Usage: bash scripts/start_tunnel.sh
+# Usage: SSH_HOST=myserver SSH_PORT=22 bash scripts/start_tunnel.sh
 
 SSH_HOST="${SSH_HOST:-localhost}"
-SSH_PORT="${SSH_PORT:-6262}"
+SSH_PORT="${SSH_PORT:-22}"
 SSH_USER="${SSH_USER:-root}"
 BRIDGE_PORT="${BRIDGE_PORT:-38401}"
 
