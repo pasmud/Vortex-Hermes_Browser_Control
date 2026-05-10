@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hermes Bridge Launcher</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #09090b;
+        color: #e5e5e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .card {
+        text-align: center;
+        max-width: 520px;
+        padding: 3rem 2rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .badge {
+        font-size: 0.6875rem;
+        font-weight: 500;
+        color: #f59e0b;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        border-radius: 4px;
+        padding: 2px 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .sub {
+        font-size: 0.875rem;
+        color: #a1a1aa;
+        line-height: 1.7;
+        margin-top: 1rem;
+      }
+      .spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid #27272a;
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 0 auto 1.5rem;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .status {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: #18181b;
+        border: 1px solid #27272a;
+        border-radius: 12px;
+        font-size: 0.8125rem;
+        color: #a1a1aa;
+        line-height: 1.7;
+      }
+      .status .label {
+        color: #71717a;
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.25rem;
+      }
+      .ws-url {
+        font-family: monospace;
+        color: #60a5fa;
+        background: #1e1e24;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+      }
+      a { color: #60a5fa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Hermes Bridge <span class="badge">Launcher</span></h1>
+      <div class="spinner" id="spinner"></div>
+      <p class="sub">
+        This page triggers the Page-Agent extension to open its hub tab.
+        The hub tab connects to the bridge via WebSocket.
+      </p>
+      <div class="status">
+        <div class="label">WebSocket Endpoint</div>
+        <span class="ws-url">ws://localhost:__WS_PORT__</span>
+      </div>
+    </div>
+
+    <script>
+      const EXT_ID = '__EXT_ID__';
+      const WS_PORT = __WS_PORT__;
+
+      // Check if extension is installed
+      if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+        // Try to send message to extension to open hub
+        chrome.runtime.sendMessage(EXT_ID, { type: 'OPEN_HUB', wsPort: WS_PORT }, (response) => {
+          if (chrome.runtime.lastError) {
+            document.querySelector('.spinner').style.display = 'none';
+            document.querySelector('.sub').innerHTML =
+              'Page-Agent extension not found.<br>' +
+              'Install it from the <a href="__STORE_URL__" target="_blank">Chrome Web Store</a>';
+          } else {
+            document.querySelector('.spinner').style.display = 'none';
+            document.querySelector('.sub').textContent = 'Hub tab opened. You can close this tab.';
+          }
+        });
+      } else {
+        document.querySelector('.spinner').style.display = 'none';
+        document.querySelector('.sub').innerHTML =
+          'Open this page in Chrome with the <a href="__STORE_URL__" target="_blank">Page-Agent extension</a> installed.';
+      }
+    </script>
+  </body>
+</html>
