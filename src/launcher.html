@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hermes Bridge Launcher</title>
+    <title>Vortex Bridge Launcher</title>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
@@ -83,10 +83,10 @@
   </head>
   <body>
     <div class="card">
-      <h1>Hermes Bridge <span class="badge">Launcher</span></h1>
+      <h1>Vortex Bridge <span class="badge">Launcher</span></h1>
       <div class="spinner" id="spinner"></div>
       <p class="sub">
-        This page triggers the Page-Agent extension to open its hub tab.
+        This page triggers the Vortex Browser Control extension to open its hub tab.
         The hub tab connects to the bridge via WebSocket.
       </p>
       <div class="status">
@@ -106,7 +106,7 @@
           if (chrome.runtime.lastError) {
             document.querySelector('.spinner').style.display = 'none';
             document.querySelector('.sub').innerHTML =
-              'Page-Agent extension not found.<br>' +
+              'Vortex Browser Control extension not found.<br>' +
               'Install it from the <a href="__STORE_URL__" target="_blank">Chrome Web Store</a>';
           } else {
             document.querySelector('.spinner').style.display = 'none';
@@ -116,7 +116,7 @@
       } else {
         document.querySelector('.spinner').style.display = 'none';
         document.querySelector('.sub').innerHTML =
-          'Open this page in Chrome with the <a href="__STORE_URL__" target="_blank">Page-Agent extension</a> installed.';
+          'Open this page in Chrome with the <a href="__STORE_URL__" target="_blank">Vortex Browser Control extension</a> installed.';
       }
     </script>
   </body>
